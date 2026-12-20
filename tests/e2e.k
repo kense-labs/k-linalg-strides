@@ -13,5 +13,10 @@ fn main() {
 
     let tv = linalg_strides::view_stride(12, 1, 2, 3, 1, 3);
     assert(tv.ok && !tv.contiguous && tv.max_index == 8);
+
+    let bad_shape = linalg_strides::view_stride(12, 0, 0, 4, 4, 1);
+    assert(!bad_shape.ok && bad_shape.rc == 1);
+    assert(linalg_strides::strides_diagnostic(0) == "ok");
+    assert(linalg_strides::strides_diagnostic(1) == "invalid view shape or stride");
     print("E2E OK");
 }
