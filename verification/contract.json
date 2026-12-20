@@ -1,0 +1,8 @@
+{
+  "scope": "二维张量步幅视图（Strided View）边界验证、连续性判定与安全索引偏移计算。",
+  "domain": "缓冲区长度、偏移、形状与步幅组合共 48 组状态，检验最大触达下标不越界。",
+  "mutant": [
+    "    if max_idx >= buf_len {",
+    "    if max_idx > buf_len {"
+  ]
+}
