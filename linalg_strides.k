@@ -1,7 +1,7 @@
 namespace linalg_strides;
 
 import std;
-import .internal.core;
+import .internal.linalg_strides_core;
 
 struct StrideView {
     ok:         bool = false,
@@ -25,7 +25,7 @@ fn view_stride(buf_len: i64, offset: i64, rows: i64, cols: i64, sr: i64, sc: i64
     if buf_len < 1 || offset < 0 || rows < 1 || cols < 1 || sr < 1 || sc < 1 {
         return StrideView { ok: false, rc: 1, .. };
     }
-    let max_idx = core::max_touched_index(offset, rows, cols, sr, sc);
+    let max_idx = linalg_strides_core::max_touched_index(offset, rows, cols, sr, sc);
     if max_idx >= buf_len {
         return StrideView { ok: false, rc: 2, .. };
     }
@@ -37,7 +37,7 @@ fn view_stride(buf_len: i64, offset: i64, rows: i64, cols: i64, sr: i64, sc: i64
         cols:       cols,
         stride_r:   sr,
         stride_c:   sc,
-        contiguous: core::is_row_major_contiguous(cols, sr, sc),
+        contiguous: linalg_strides_core::is_row_major_contiguous(cols, sr, sc),
         max_index:  max_idx,
     };
 }

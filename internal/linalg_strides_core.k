@@ -1,4 +1,4 @@
-namespace core;
+namespace linalg_strides_core;
 
 import std;
 
