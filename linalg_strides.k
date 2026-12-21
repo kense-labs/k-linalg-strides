@@ -15,13 +15,13 @@ struct StrideView {
     max_index:  i64  = 0,
 }
 
-fn strides_diagnostic(rc: i64) -> const u8[:] {
+inline fn strides_diagnostic(rc: i64) -> const u8[:] {
     if rc == 0 { return "ok"; }
     if rc == 1 { return "invalid view shape or stride"; }
     return "view exceeds backing buffer";
 }
 
-fn view_stride(buf_len: i64, offset: i64, rows: i64, cols: i64, sr: i64, sc: i64) -> StrideView {
+inline fn view_stride(buf_len: i64, offset: i64, rows: i64, cols: i64, sr: i64, sc: i64) -> StrideView {
     if buf_len < 1 || offset < 0 || rows < 1 || cols < 1 || sr < 1 || sc < 1 {
         return StrideView { ok: false, rc: 1, .. };
     }
@@ -42,6 +42,6 @@ fn view_stride(buf_len: i64, offset: i64, rows: i64, cols: i64, sr: i64, sc: i64
     };
 }
 
-fn at_index(v: StrideView&, r: i64, c: i64) -> i64 {
+inline fn at_index(v: StrideView&, r: i64, c: i64) -> i64 {
     return v.offset + r * v.stride_r + c * v.stride_c;
 }
